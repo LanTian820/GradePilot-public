@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 阅卷助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header>
+      <span class="brand" aria-hidden="true">阅</span>
+      <h1 id="title">AI 阅卷助手</h1>
+      <button id="service" type="button">正在连接</button>
+    </header>
+    <p class="note" id="serviceHelp" hidden>首次使用请运行 Install.cmd，然后点击右上角重试。</p>
+    <div class="live">
+      <p id="status" class="status" role="status">正在检查当前页面…</p>
+      <button id="halt" type="button" hidden disabled>暂停</button>
+    </div>
+    <div id="tally"></div>
+    <details id="reviews">
+      <summary>人工复核 <span id="reviewCount">0</span></summary>
+      <input id="reviewSearch" type="search" placeholder="搜索考试、学科、题号或密号" aria-label="搜索复核队列">
+      <p class="note">按密号核对网站与服务商记录。标记已处理仅移除本机复核条目，不重评、不提交。</p>
+      <div id="reviewRows"></div>
+    </details>
+    <dl id="details" class="details"></dl>
+    <div id="launch" class="actions"><button id="openBatch" class="primary" disabled>打开阅卷工作台</button></div>
+    <div class="library-bar"><strong>评分细则</strong><button id="manageRules" type="button">管理细则库</button></div>
+    <details id="rubricBook" hidden open>
+      <summary id="ruleTopic">当前题目</summary>
+      <div class="rule-grid">
+        <label>考试名称<input id="exam" list="knownExams" maxlength="120" placeholder="首次填写考试名称"></label>
+        <datalist id="knownExams"></datalist>
+        <label>学科<input id="subject" maxlength="32" placeholder="学科"></label>
+      </div>
+      <div class="note" id="examMark"></div>
+      <label id="copyLabel" hidden>从细则库复制同科同题<select id="copyRule"></select></label>
+      <label>标准答案<textarea id="answer" rows="2" maxlength="8000" placeholder="分小题填写标准答案"></textarea></label>
+      <label>评分细则<textarea id="rubric" rows="4" maxlength="8000" placeholder="各采分点、分值、可接受表述和扣分条件"></textarea></label>
+      <div class="rule-footer"><span id="ruleLength"></span><button id="loadRule" type="button">加载本题</button><button id="saveRule" type="button">保存本题</button></div>
+      <div id="ruleNotice" role="status"></div>
+    </details>
+    <details id="single">
+      <summary>手动选图 · 单份建议</summary>
+      <div class="actions">
+        <button id="start" type="button">开始监视</button>
+        <button id="pause" type="button">暂停</button>
+      </div>
+      <section id="viewer" hidden>
+        <label for="source">答题图候选</label>
+        <div class="picker">
+          <select id="source"></select>
+          <button id="preview" type="button" disabled>本地预览</button>
+        </div>
+        <p id="hint" role="status"></p>
+        <button id="capture" type="button" hidden>截取可见区</button>
+        <img id="photo" hidden alt="所选答题图的本地快照">
+        <section id="grading" hidden>
+          <h2>AI 评分建议</h2>
+          <p id="provider" role="status">尚未连接本机服务</p>
+          <button type="button" id="check">重新检查</button>
+          <label><input type="checkbox" id="approved"> 已核对图片完整、无身份信息，且获准发送给上述服务商</label>
+          <button type="button" id="grade" class="primary" disabled>发送预览图和细则，获取建议</button>
+          <p id="result" role="status"></p>
+        </section>
+      </section>
+      <p class="note">预览仅在本地。发送评分可能产生费用，不自动填分或提交。</p>
+    </details>
+    <section id="batch" hidden>
+      <div class="task-row">
+        <label for="region">答题区域</label>
+        <select id="region" disabled></select>
+        <button id="sample" type="button" disabled>预览</button>
+      </div>
+      <p id="diagnostics" role="status" class="note"></p>
+      <p id="destination"></p>
+      <img id="sheet" hidden alt="本次裁剪的答题区域" width="100%">
+      <p id="advice" role="status"></p>
+      <div class="task-row"><label for="mode">处理方式</label>
+        <select id="mode"><option value="suggest">只给建议 · 手动提交</option><option value="auto">自动评分并提交</option></select>
+      </div>
+      <div id="autoSettings" hidden>
+        <label>本批上限 <input id="limit" type="number" min="1" max="100" value="10"> 份</label>
+        <p>将写入正式成绩。请先关闭网站的自动提交，保存答案及细则。每份有 5 秒可暂停，存疑时转人工。</p>
+      </div>
+      <label class="consent"><input type="checkbox" id="consent" disabled> 已核对细则和图片，确认无身份信息并获准发送至上述模型。按份计费。</label>
+      <div class="actions"><button id="once" type="button" disabled>单份建议</button>
+        <button id="run" class="primary" type="button" disabled>连续建议</button></div>
+      <p class="note">请保持阅卷页可见。工作台按 Esc 暂停，已发出的请求无法撤回。</p>
+      <details id="tools"><summary>本机自检</summary>
+        <button id="probe" type="button" disabled>本机联调预览（不评分、不上传）</button>
+        <p class="note">自检不会填分或提交。工作台保留近 7 天的去重记录。</p>
+      </details>
+    </section>
+  </main>
+  <script src="locator.js"></script>
+  <script src="rubricStore.js"></script>
+  <script src="rubricEditor.js"></script>
+  <script src="service.js"></script>
+  <script src="reviewQueue.js"></script>
+  <script src="popup.js"></script>
+  <script src="reviewPanel.js"></script>
+  <script src="continuous.js"></script>
+</body>
+</html>

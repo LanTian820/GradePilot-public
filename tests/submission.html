@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<label><input type="checkbox" id="toggle">自动提交</label>
+<input id="score" placeholder="满分6分">
+<button id="send">提交得分(Enter)</button>
+<script src="../code/submission.js"></script>
+<script>
+try {
+  const field = document.querySelector("#score"), button = document.querySelector("#send");
+  const toggleBox = document.querySelector("#toggle");
+  const s = {supported:true,running:true,examId:"test",subject:"测试",question:"1",codeno:"A",
+    progress:"10",maxScore:"6",step:"0.5",revision:1};
+  let clicks = 0, writes = 0, blocked = 0;
+  button.onclick = () => clicks++;
+  field.oninput = () => writes++;
+  const msg = {target:{proof:1},score:0};
+  const act = action => scoreForm.act(action,s,msg);
+  function reject(action) {
+    try { act(action); } catch { blocked++; return; }
+    throw Error("unexpected success " + action + " at " + blocked);
+  }
+  toggleBox.checked = true;
+  reject("prepare");
+  toggleBox.checked = false;
+  field.value = "1";
+  reject("prepare");
+  field.value = "";
+  const duplicate = button.cloneNode(true);
+  document.body.append(duplicate);
+  reject("prepare");
+  duplicate.remove();
+  msg.ticket = act("prepare").ticket;
+  msg.score = 1.2;
+  reject("fill");
+  msg.score = 0;
+  s.codeno = "B";
+  reject("fill");
+  s.codeno = "A";
+  msg.target.proof++;
+  reject("fill");
+  msg.target.proof--;
+  act("fill");
+  field.value = "3";
+  reject("commit");
+  field.value = "0";
+  button.disabled = true;
+  reject("commit");
+  button.disabled = false;
+  act("commit");
+  reject("commit");
+  field.value = "";
+  reject("prepare");
+  s.codeno = "C";
+  msg.ticket = act("prepare").ticket;
+  msg.score = 5.5;
+  act("fill");
+  act("commit");
+  if (clicks !== 2 || writes !== 2 || field.value !== "5.5") throw Error("bad writes or clicks");
+  document.body.textContent = "PASS offline form, blocked " + blocked;
+} catch (e) { document.body.textContent = e.stack; }
+</script>

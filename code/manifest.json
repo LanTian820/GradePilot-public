@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "AI 阅卷助手",
+  "version": "0.12.0",
+  "permissions": ["activeTab", "nativeMessaging"],
+  "description": "核对答卷与细则，按需启动本机评分。默认仅建议，可逐批启用自动填分与提交。",
+  "action": {
+    "default_title": "AI 阅卷助手",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.wylkyj.com/yuejuan/*", "https://wylkyj.com/yuejuan/*"],
+      "js": ["locator.js", "bindings.js", "submission.js", "content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.wylkyj.com/yuejuan/*", "https://wylkyj.com/yuejuan/*"],
+      "js": ["response.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    }
+  ]
+}

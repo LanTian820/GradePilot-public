@@ -221,3 +221,52 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# GradePilot
+# Local credentials, exam materials and generated artifacts
+/local/
+config.ini
+config.*.ini
+!config.example.ini
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite*
+*.db
+*.log
+*.pdf
+*.docx
+*.zip
+*.exe
+*.dll
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.har
+/*.html
+/*.txt
+/test-*/
+/tests/bio-results/
+/tests/handwriting/
+/tests/native-build/
+/dist/
+/build/
+/native/paths.txt
+/native/host.json
+
+# Python and tooling
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+node_modules/
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db

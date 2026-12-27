@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>评分细则库</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="library.css">
+</head>
+<body class="library">
+  <main>
+    <header><div><div class="eyebrow">AI 阅卷助手 · 本机保存</div><h1>评分细则库</h1></div>
+      <div><button id="importPdf">导入 PDF</button> <button id="new" class="primary">新增题目</button></div></header>
+    <div class="columns">
+      <aside>
+        <input id="search" type="search" aria-label="搜索考试、学科、题号" placeholder="搜索考试、学科、题号">
+        <p id="total"></p><div id="list"></div>
+      </aside>
+      <form id="form">
+        <h2 id="title">新增题目</h2>
+        <label>所属考试<select id="group"></select></label>
+        <label>考试名称<input id="name" required maxlength="120" placeholder="例如 2026 年 12 月高一月考"></label>
+        <div class="numbers">
+          <label>学科<input id="subject" maxlength="32" required placeholder="生物"></label>
+          <label>题号<input id="question" maxlength="32" required placeholder="28.2"></label>
+          <label>满分<input id="maxScore" type="number" step="any" min="0.0001" required></label>
+          <label>步长<input id="step" type="number" step="any" min="0.0001" required value="1"></label>
+        </div>
+        <label>标准答案<textarea id="answer" rows="3" required maxlength="8000"></textarea></label>
+        <label>评分细则<textarea id="criteria" rows="6" required maxlength="8000"></textarea></label>
+        <p class="note">只保存在当前浏览器的扩展中。请勿录入学生信息或密钥。新增同一场考试的其他题目时，请选择已有考试标识。</p>
+        <div class="actions"><button id="delete" type="button" disabled>删除本题</button><button class="primary">保存</button></div>
+        <p id="feedback" role="status"></p>
+      </form>
+    </div>
+  </main>
+  <dialog id="pdfDialog" aria-labelledby="pdfTitle">
+    <header><h2 id="pdfTitle">导入评分细则</h2><button id="closePdf">关闭</button></header>
+    <div class="pdfFile">
+      <input type="file" id="pdfFile" accept=".pdf,application/pdf" aria-label="选择答案 PDF">
+      <a id="pdfLink" target="_blank" rel="noopener" hidden>对照原 PDF ↗</a>
+    </div>
+    <p id="pdfStatus" role="status">仅在本机识别，支持 8 MB 以内、最多 20 页的答案 PDF。</p>
+    <div id="pdfReview" hidden>
+      <div class="numbers">
+        <label>所属考试<select id="pdfGroup"></select></label>
+        <label>考试名称<input id="pdfName" maxlength="120"></label>
+        <label>学科<input id="pdfSubject" maxlength="32"></label>
+        <label>步长<input id="pdfStep" type="number" min="0.0001" step="any" value="1"></label>
+      </div>
+      <p class="note" id="pdfHint"></p>
+      <div id="pdfScope">
+        <label><input id="pdfChoices" type="checkbox" checked> 单选题</label>
+        <label><input id="pdfWhole" type="checkbox" checked> 整题</label>
+        <label><input id="pdfParts" type="checkbox" checked> 小问</label>
+      </div>
+      <div class="pdfGrid">
+        <div><strong>校对识别稿</strong>
+          <p class="note">题头写成 17题(10分)，每行一个小问，如 (1)答案(2分，答不全给1分)。修改后右侧同步更新。</p>
+          <textarea id="pdfSource" maxlength="60000" spellcheck="false" aria-label="校对识别稿"></textarea>
+          <details><summary>查看原始识别文字</summary><pre id="pdfRaw"></pre></details>
+        </div>
+        <div><strong>入库预览</strong><div id="pdfResults"></div></div>
+      </div>
+      <footer>
+        <div id="pdfCheck" role="status"></div>
+        <label><input type="checkbox" id="pdfApproved"> 已对照原件核对考试、题号、符号、采分点和特殊给分规则</label>
+        <button id="pdfSave" class="primary" disabled>保存到细则库</button>
+      </footer>
+    </div>
+  </dialog>
+  <script src="rubricStore.js"></script>
+  <script src="service.js"></script>
+  <script src="pdfRules.js"></script>
+  <script src="library.js"></script>
+  <script src="pdfImport.js"></script>
+</body>
+</html>

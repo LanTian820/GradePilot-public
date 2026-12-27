@@ -1,0 +1,38 @@
+body.library { width:auto; }
+main { max-width:1040px; margin:auto; padding:22px; }
+header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+header button { flex:none; padding:0 22px; }
+h1,h2 { margin:4px 0; }
+h2 { font-size:17px; }
+.columns { display:grid; grid-template-columns:minmax(220px,34%) 1fr; gap:16px; }
+aside,form { min-width:0; padding:18px; background:white; border:1px solid #dae1ef; border-radius:13px; }
+.numbers { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:8px; }
+select { width:100%; font:inherit; border-radius:7px; border:1px solid #ccd5e3; padding:7px; margin-top:4px; }
+#list { max-height:65vh; overflow:auto; }
+#list button { display:block; width:100%; text-align:left; padding:10px; margin-bottom:6px; border-color:transparent; overflow-wrap:anywhere; }
+#list button:hover,#list button[aria-current=true] { background:#edf4ff; border-color:#bfd3fb; }
+#list small { display:block; color:#576986; font-weight:400; margin-top:4px; }
+#total { color:#677896; font-size:13px; }
+#delete:not(:disabled) { color:#a32b2b; }
+#feedback { color:#1c579e; margin:8px 0 0; }
+@media(max-width:650px){.columns{grid-template-columns:1fr} #list{max-height:155px}}
+#pdfDialog { width:min(1050px,96vw); max-width:96vw; max-height:94vh; padding:18px 22px; border:0; color:#172033; border-radius:16px; }
+#pdfDialog::backdrop { background:#14264980; }
+#pdfDialog header { margin-bottom:8px; }
+.pdfFile,#pdfScope { display:flex; align-items:center; gap:16px; }
+.pdfFile input { width:auto; max-width:68%; }
+#pdfLink { color:#2352ae; }
+#pdfDialog .numbers { grid-template-columns:2fr 2fr 1fr .7fr; }
+#pdfDialog .note,#pdfStatus { margin:6px 0; font-size:13px; }
+#pdfScope label { margin:0 0 8px; }
+.pdfGrid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.pdfGrid>div { min-width:0; }
+#pdfSource { height:34vh; font:14px/1.7 "Microsoft YaHei",sans-serif; }
+#pdfResults,#pdfRaw { overflow:auto; max-height:42vh; }
+#pdfDialog pre { font:13px/1.65 "Microsoft YaHei",sans-serif; white-space:pre-wrap; overflow-wrap:anywhere; margin:5px 0; }
+#pdfResults details { margin:6px 0; padding:8px; border-radius:6px; background:#f2f6fc; }
+#pdfDialog footer { position:sticky; bottom:-18px; padding:12px 0; background:white; border-top:1px solid #ccd5e3; }
+#pdfCheck { color:#126452; font-weight:600; max-height:12vh; overflow:auto; white-space:pre-line; }
+#pdfCheck[data-error=true] { color:#9d331d; }
+#pdfSave { width:100%; margin-top:8px; }
+@media(max-width:690px){.pdfGrid { grid-template-columns:1fr; } #pdfDialog .numbers { grid-template-columns:1fr 1fr; }}
